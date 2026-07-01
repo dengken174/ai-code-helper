@@ -1,0 +1,11 @@
+{
+  "scores": {
+    "context_precision": 0.8666666666666666,
+    "context_recall": 0.96,
+    "faithfulness": 1.0,
+    "answer_relevancy": 1.0
+  },
+  "average": 0.9566666666666667,
+  "num_samples": 5,
+  "judge_model": "deepseek-chat"
+}

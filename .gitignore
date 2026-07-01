@@ -1,0 +1,41 @@
+# Maven
+ai-code-helper/target/
+
+# Node
+ai-code-helper-react/node_modules/
+ai-code-helper-react/dist/
+
+# Python
+ragas-eval/venv/
+ragas-eval/__pycache__/
+*.pyc
+
+# IDE
+.idea/
+*.iml
+.claude/
+
+# Temp & OS
+~$*
+*.tmp
+Thumbs.db
+Desktop.ini
+
+# Microservice demo (not part of this project)
+microservice-demo/
+
+# Generated reports
+*.docx
+*.pptx
+generate_report.py
+report.md
+template.doc
+
+# Environment secrets
+.env
+*.env.local
+application-local.yml
+
+# Large binaries
+*.exe
+*.zip

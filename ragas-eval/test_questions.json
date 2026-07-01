@@ -1,0 +1,27 @@
+[
+  {
+    "question": "HashMap的底层原理是什么",
+    "ground_truth": "HashMap在JDK 1.8之后底层由数组、链表和红黑树三种数据结构共同构成。数组用于存储元素，每个元素是一个链表或红黑树的头节点。当发生哈希冲突时，多个键值对以链表形式存储在同一个数组位置。当链表长度超过阈值（默认8）且数组长度大于64时，链表会转换为红黑树以提高查询效率。默认负载因子为0.75，当元素数量超过容量乘以负载因子时触发扩容，扩容为原来的2倍。",
+    "agent_type": "coding"
+  },
+  {
+    "question": "Java中ArrayList和LinkedList有什么区别",
+    "ground_truth": "ArrayList底层基于动态数组实现，支持通过索引快速随机访问，时间复杂度O(1)，但在中间位置插入和删除元素需要移动后续元素，时间复杂度O(n)。LinkedList底层基于双向链表实现，随机访问需要遍历，时间复杂度O(n)，但在头部或中间插入删除元素只需要修改指针，时间复杂度O(1)。ArrayList适合频繁读取场景，LinkedList适合频繁插入删除场景。两者都不是线程安全的，需要线程安全可以使用Vector或Collections.synchronizedList包装。",
+    "agent_type": "coding"
+  },
+  {
+    "question": "什么是Java的垃圾回收机制",
+    "ground_truth": "Java垃圾回收(GC)是自动内存管理机制，自动回收不再被引用的对象所占用的内存。JVM堆内存分为新生代(Eden区、两个Survivor区)和老年代。新生代使用Minor GC，采用复制算法，将存活对象复制到Survivor区或老年代。老年代使用Major GC/Full GC，通常采用标记-清除或标记-整理算法。常见垃圾收集器包括Serial、Parallel、CMS、G1、ZGC等。G1将堆划分为多个Region，优先回收垃圾最多的Region，支持可预测的停顿时间。",
+    "agent_type": "coding"
+  },
+  {
+    "question": "面试中如何介绍自己的项目经验",
+    "ground_truth": "介绍项目经验时应该采用STAR法则：背景(Situation)、任务(Task)、行动(Action)、结果(Result)。首先简要说明项目背景和目标，然后重点突出自己的职责和贡献，使用了哪些技术栈，解决了什么技术难题，最终取得了什么量化成果（如性能提升百分比、用户增长等）。要准备好被追问技术细节，比如为什么选择这个方案而不是其他方案，遇到了什么困难如何解决的。",
+    "agent_type": "interview"
+  },
+  {
+    "question": "GitHub上有什么好的Java开源项目推荐",
+    "ground_truth": "推荐几个优秀的Java开源项目：Spring Framework是Java最流行的企业级开发框架；Apache Kafka是分布式消息队列系统；Elasticsearch是分布式搜索引擎；Netty是高性能网络编程框架；Guava是Google的Java核心库；MyBatis是轻量级ORM框架。初学者可以从Spring PetClinic、Java Design Patterns等项目开始学习。",
+    "agent_type": "research"
+  }
+]

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yupi.aicodehelper.mapper.RagDocumentMapper">
+    <select id="selectDocPage" resultType="com.yupi.aicodehelper.entity.RagDocument">
+        SELECT rd.*, su1.username as createUserName, su2.username as updateUserName
+        FROM rag_document rd
+        LEFT JOIN sys_user su1 ON rd.create_user = su1.id
+        LEFT JOIN sys_user su2 ON rd.update_user = su2.id
+        <where>
+            <if test="query.fileName != null and query.fileName != ''">
+                AND rd.file_name LIKE CONCAT('%', #{query.fileName}, '%')
+            </if>
+            <if test="query.isEnabled != null">
+                AND rd.is_enabled = #{query.isEnabled}
+            </if>
+        </where>
+        ORDER BY rd.update_time DESC
+    </select>
+    
+    <select id="selectByFileName" resultType="com.yupi.aicodehelper.entity.RagDocument">
+        SELECT * FROM rag_document WHERE file_name = #{fileName}
+    </select>
+</mapper>

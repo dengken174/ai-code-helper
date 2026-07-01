@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --agent-coding: #3b82f6;
+  --agent-interview: #8b5cf6;
+  --agent-research: #10b981;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#root { height: 100vh; display: flex; flex-direction: column; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Markdown */
+.md-body h1, .md-body h2, .md-body h3 { margin: 12px 0 4px; font-weight: 600; }
+.md-body h1 { font-size: 1.2rem; } .md-body h2 { font-size: 1.1rem; } .md-body h3 { font-size: 1rem; }
+.md-body p { margin: 4px 0; }
+.md-body ul, .md-body ol { padding-left: 20px; margin: 4px 0; }
+.md-body code { background: #f1f5f9; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; font-family: Consolas, Monaco, monospace; }
+.md-body pre { background: #1e293b; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0; font-size: 0.85rem; }
+.md-body pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.md-body blockquote { border-left: 3px solid var(--border); padding-left: 12px; color: var(--text-secondary); margin: 8px 0; }
+.md-body a { color: var(--primary); }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-in { animation: fade-in 0.25s ease-out; }
+
+@keyframes pulse-dot { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
+.typing-dot { animation: pulse-dot 1.4s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Agent selector */
+.agent-label { font-size: 14px; font-weight: 500; color: var(--text); }
+.agent-desc { font-size: 11px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-text { min-width: 0; flex: 1; }

@@ -1,0 +1,57 @@
+[
+  {
+    "agentType": "coding",
+    "title": "Java ArrayList和LinkedList的区别",
+    "content": "ArrayList和LinkedList是Java中两种常用的List实现类。ArrayList底层基于动态数组实现，支持通过索引快速随机访问，时间复杂度O(1)，但在中间位置插入和删除元素需要移动后续元素，时间复杂度O(n)。LinkedList底层基于双向链表实现，随机访问需要从头遍历，时间复杂度O(n)，但在头部或中间插入删除元素只需要修改指针指向，时间复杂度O(1)。ArrayList适合频繁随机读取的场景，如根据索引查询元素。LinkedList适合频繁插入删除的场景，如实现队列或栈。两者都不是线程安全的，如需线程安全可使用Vector(已过时)或Collections.synchronizedList()包装，更推荐使用CopyOnWriteArrayList或ConcurrentLinkedQueue。ArrayList默认初始容量为10，扩容时增长为原来的1.5倍。LinkedList实现了Deque接口，可以作为双端队列使用。"
+  },
+  {
+    "agentType": "coding",
+    "title": "Java垃圾回收机制详解",
+    "content": "Java垃圾回收(GC)是JVM自动内存管理的核心机制，自动回收不再被任何引用指向的对象所占用的堆内存。JVM堆内存分为新生代(Young Generation)和老年代(Old Generation)。新生代又分为Eden区和两个Survivor区(S0和S1)，默认比例为8:1:1。新生代使用Minor GC，采用复制算法：将Eden和Survivor中存活的对象复制到另一个Survivor区，清空Eden和源Survivor。经过多次Minor GC仍存活的对象（默认15次）晋升到老年代。大对象直接分配到老年代。老年代使用Major GC/Full GC，通常采用标记-清除或标记-整理算法。常见垃圾收集器：Serial(单线程、适合客户端)、Parallel(多线程、注重吞吐量)、CMS(并发标记清除、低停顿)、G1(将堆划分为Region、可预测停顿)、ZGC(超低延迟、支持TB级堆)。G1收集器是JDK9后的默认收集器，将堆划分为多个大小相等的Region，优先回收垃圾最多的Region(Garbage First)。Full GC会STW(Stop The World)，应尽量避免。可通过jstat、jmap、GC日志等工具监控GC情况。"
+  },
+  {
+    "agentType": "coding",
+    "title": "Java多线程与并发编程基础",
+    "content": "Java多线程是实现并发编程的核心技术。创建线程有三种方式：继承Thread类、实现Runnable接口、使用Callable和Future。线程有6种状态：NEW、RUNNABLE、BLOCKED、WAITING、TIMED_WAITING、TERMINATED。线程安全问题的根源是多个线程同时访问共享资源。解决方案包括：synchronized关键字(可修饰方法或代码块)、Lock接口及其实现类ReentrantLock、volatile关键字(保证可见性和有序性但不保证原子性)、原子类如AtomicInteger(基于CAS实现)、ThreadLocal(线程本地变量)。Java并发工具包java.util.concurrent提供了丰富的并发工具：线程池ExecutorService和ThreadPoolExecutor、并发集合ConcurrentHashMap和CopyOnWriteArrayList、同步器CountDownLatch和CyclicBarrier和Semaphore。线程池核心参数：corePoolSize、maximumPoolSize、keepAliveTime、workQueue、rejectedExecutionHandler。推荐使用ThreadPoolExecutor自定义线程池参数而不是Executors工厂方法，因为后者可能导致OOM。"
+  },
+  {
+    "agentType": "coding",
+    "title": "Spring框架核心概念IoC和AOP",
+    "content": "Spring框架的两大核心特性是IoC(控制反转)和AOP(面向切面编程)。IoC容器负责管理对象的创建、配置和生命周期，通过依赖注入(DI)实现对象之间的解耦。Spring提供了两种IoC容器：BeanFactory(基础容器)和ApplicationContext(高级容器，支持国际化、事件传播等)。Bean的作用域包括：singleton(默认，单例)、prototype(每次获取新建)、request(每次HTTP请求)、session(每次HTTP会话)。Bean的生命周期：实例化→属性注入→BeanNameAware→BeanFactoryAware→BeanPostProcessor前置处理→InitializingBean→自定义init方法→BeanPostProcessor后置处理→使用→DisposableBean→自定义destroy方法。AOP用于将横切关注点(如日志、事务、安全)与业务逻辑分离。核心概念：Aspect(切面)、JoinPoint(连接点)、Advice(通知，包括@Before/@After/@Around/@AfterReturning/@AfterThrowing)、Pointcut(切入点)、Weaving(织入)。Spring AOP默认使用JDK动态代理(基于接口)和CGLIB代理(基于类)。Spring Boot是Spring的快速开发框架，核心特性：自动配置、起步依赖、内嵌服务器、Actuator监控端点。"
+  },
+  {
+    "agentType": "coding",
+    "title": "Redis核心数据结构及应用场景",
+    "content": "Redis是开源的内存数据结构存储系统，常用作数据库、缓存和消息中间件。支持多种数据结构：String(字符串，用于缓存、计数、分布式锁)、Hash(哈希，用于存储对象)、List(列表，用于消息队列、最新列表)、Set(集合，用于去重、社交关系)、Sorted Set(有序集合，用于排行榜、延迟队列)、HyperLogLog(基数统计)、Bitmap(位图，用于签到统计)、Geospatial(地理位置)、Stream(流，用于消息队列)。数据持久化方式：RDB(快照，恢复快但可能丢失最近数据)和AOF(追加日志，数据安全但文件更大)。建议两种同时开启。缓存淘汰策略：noeviction(不淘汰)、allkeys-lru(最近最少使用)、volatile-lru(过期键中LRU)、allkeys-random、volatile-random、volatile-ttl等。Redis性能极高的原因：基于内存、单线程避免了锁竞争和上下文切换、IO多路复用。Redis集群模式：主从复制(读写分离)、哨兵模式(高可用，自动故障转移)、Cluster集群(分布式，数据分片)。常见的缓存问题：缓存穿透(布隆过滤器或缓存空值)、缓存击穿(互斥锁或永不过期)、缓存雪崩(随机过期时间或多级缓存)。"
+  },
+  {
+    "agentType": "coding",
+    "title": "MySQL索引原理及优化技巧",
+    "content": "MySQL索引是提高查询效率的数据结构。最常用的是B+树索引，InnoDB引擎默认使用B+树。B+树的特点：所有数据存储在叶子节点，非叶子节点只存键值；叶子节点之间通过双向链表连接，支持范围查询。索引分类：聚簇索引(主键索引，叶子节点存完整行数据)、二级索引(非主键索引，叶子节点存主键值，查询需要回表)。覆盖索引：查询的列都在索引中，不需要回表。联合索引遵循最左前缀原则。索引优化技巧：1.选择区分度高的列建索引；2.联合索引把区分度高的列放最左边；3.避免在索引列上使用函数或运算；4.使用EXPLAIN分析执行计划；5.避免使用SELECT *；6.合理使用覆盖索引避免回表；7.控制索引数量(索引不是越多越好，会影响写入性能)；8.定期分析和优化表(ANALYZE TABLE)。慢查询优化：开启slow_query_log，设置long_query_time，使用mysqldumpslow或pt-query-digest分析慢查询。常见导致索引失效的情况：like '%xx'、OR条件中有非索引列、隐式类型转换、使用!=或<>、is null或is not null(部分情况)。"
+  },
+  {
+    "agentType": "interview",
+    "title": "程序员面试中的STAR法则和项目介绍技巧",
+    "content": "STAR法则是结构化回答行为面试问题的经典方法，包含四个部分：Situation(情境)：描述项目背景、所处的环境、面临的挑战；Task(任务)：说明你承担的具体任务和职责；Action(行动)：详细描述你采取的具体行动和技术方案，包括为什么选择这个方案；Result(结果)：用数据和事实量化成果，如性能提升百分比、用户增长量、成本降低程度等。项目介绍建议：准备3-5分钟的完整版和1分钟的简洁版两个版本。重点突出技术难点和解决方案，而不是流水账式地描述项目功能。提前准备好被追问的问题：为什么要选择这个技术方案？有没有考虑其他替代方案？遇到了什么技术挑战？如何解决的？如果重新做会怎样改进？项目中最大的收获是什么？技术面试通常会深挖项目中的技术细节，所以对自己项目的技术实现要有深入理解。介绍项目时使用专业术语体现技术深度，但不要过度使用缩写。"
+  },
+  {
+    "agentType": "interview",
+    "title": "Java后端开发常见面试题集锦",
+    "content": "Java后端开发面试涵盖多个方向。Java基础：面向对象三大特性(封装、继承、多态)、==与equals区别、String/StringBuilder/StringBuffer区别、HashMap原理(JDK8数组+链表+红黑树)、ConcurrentHashMap原理(Jdk7分段锁/Jdk8 CAS+synchronized)、ArrayList vs LinkedList。JVM：内存结构(堆、栈、方法区/元空间)、类加载过程(双亲委派模型)、垃圾回收算法和收集器、JVM调优参数。多线程：线程创建方式、线程状态、synchronized原理(锁升级过程)、Lock与AQS、volatile、线程池、ThreadLocal内存泄漏。Spring：IoC与AOP、Bean生命周期、事务传播机制、Spring Boot自动配置原理、Spring MVC流程。MySQL：索引原理(B+树)、事务隔离级别、MVCC、SQL优化、分库分表。Redis：数据结构应用、持久化、缓存问题解决方案、分布式锁、集群模式。分布式：CAP理论、一致性算法、分布式事务、微服务架构、消息队列。网络：TCP三次握手四次挥手、HTTP/HTTPS、Cookie和Session。设计模式：单例、工厂、代理、观察者、策略模式。实际项目中要能结合自己的使用经验深入回答。"
+  },
+  {
+    "agentType": "interview",
+    "title": "程序员简历优化和职业规划建议",
+    "content": "简历优化建议：1.简洁明了，控制在1-2页，使用PDF格式；2.个人信息包括姓名、电话、邮箱、GitHub/Blog链接（如果有）；3.技能列表按熟练程度分级(精通/熟练/了解)，避免使用进度条；4.项目经验是简历核心，每个项目包括：项目名称和时间、你的角色和职责、使用的技术栈、解决了什么技术难题、取得了什么量化成果；5.工作经历倒序排列，突出与应聘岗位相关的内容；6.教育背景包括学校、专业、毕业时间。常见简历误区：列举过多不相关的技能、项目描述过于笼统没有细节、没有量化成果、格式不规范。职业规划建议：1-3年初级工程师：夯实基础，掌握至少一个技术栈的全流程，参与实际项目积累经验；3-5年中级工程师：深入某个领域(高性能、高并发、分布式)，培养系统设计能力，开始关注代码质量和工程规范；5年+高级工程师/架构师：具备跨领域视野，能主导技术选型和架构设计，具备技术影响力(技术分享、开源贡献)。定期复盘自己的职业发展，设定清晰的阶段性目标。"
+  },
+  {
+    "agentType": "research",
+    "title": "优秀的Java开源项目推荐和选择指南",
+    "content": "Java生态中有众多优秀的开源项目，按领域分类推荐：Web框架：Spring Framework是最流行的Java企业级框架，提供全面的基础设施支持；Spring Boot简化了Spring应用的创建和配置。ORM框架：MyBatis是轻量级SQL映射框架，灵活控制SQL；MyBatis-Plus在MyBatis基础上提供了更多便捷功能；JPA/Hibernate是标准的JPA实现。微服务：Spring Cloud Alibaba提供了一站式微服务解决方案(Nacos注册中心、Sentinel限流、Seata分布式事务)；Dubbo是高性能RPC框架。消息队列：Apache Kafka是高吞吐的分布式消息系统，适合日志和流处理；Apache RocketMQ是金融级消息中间件；RabbitMQ功能丰富、协议标准。数据库中间件：ShardingSphere-JDBC提供分库分表、读写分离能力。工具库：Guava是Google提供的核心工具库；Hutool是国产Java工具库，API设计友好；MapStruct用于对象映射；Lombok减少样板代码。对于初学者，推荐阅读spring-petclinic(Spring官方示例)、java-design-patterns(设计模式示例)、mall(电商实战项目)。选择开源项目时关注：Star数量、最近更新时间、Issue处理速度、文档完善度、社区活跃度。"
+  },
+  {
+    "agentType": "research",
+    "title": "技术文档和规范最佳实践",
+    "content": "编写高质量技术文档的方法：项目README应包括项目介绍、快速开始指南、安装步骤、主要功能说明、API文档链接、贡献指南。API文档推荐使用Swagger/OpenAPI规范，Spring Boot项目可使用springdoc-openapi。代码注释原则：好的代码是自解释的，注释应说明WHY而不是WHAT。关键的算法、复杂业务逻辑、临时的hack或workaround需要注释。团队内部Wiki或知识库用于沉淀：技术选型决策记录(ADR)、常见问题解决方案、部署运维手册、新人入职指南。技术博客写作建议：选择合适的主题(解决过的难题、新技术的实践)，结构清晰(背景→问题→方案→总结)，提供可运行的代码示例。技术规范包括：代码规范参考阿里巴巴Java开发手册，使用SonarQube或Checkstyle自动检测；Git提交规范使用Conventional Commits格式(feat/fix/docs/refactor等)；分支管理使用Git Flow或GitHub Flow。API接口规范使用RESTful设计，统一响应格式和错误码。"
+  }
+]

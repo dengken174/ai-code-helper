@@ -1,0 +1,24 @@
+PUT /ai_code_helper_emb
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "vector": {
+        "type": "dense_vector",
+        "dims": 768,
+        "index": true,
+        "similarity": "cosine"
+      },
+      "content": {
+        "type": "text",
+        "analyzer": "standard"
+      },
+      "textSegment": {
+        "type": "object"
+      }
+    }
+  }
+}

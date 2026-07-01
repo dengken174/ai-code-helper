@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: ai-code-helper
+  # MySQL 配置（不变）
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/ai_code_helper?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+  # Redis 新配置（消除弃用警告，2.6+ 推荐）
+  data:
+    redis:
+      host: 127.0.0.1          # 替代原 spring.redis.host
+      port: 6379               # 替代原 spring.redis.port
+      password: 123456         # 替代原 spring.redis.password
+      database: 8              # 修正：数字 8，而非 D84
+      timeout: 5000ms          # 连接超时（可选）
+      # 连接池配置（可选，提升性能）
+      lettuce:
+        pool:
+          max-active: 8        # 最大连接数
+          max-idle: 8          # 最大空闲连接
+          min-idle: 0          # 最小空闲连接
+  # Elasticsearch 配置（不变，无弃用问题）
+  elasticsearch:
+    rest:
+      uris: http://192.168.88.132:9200
+      connection-timeout: 5000ms
+      read-timeout: 3000ms
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+  tomcat:
+    relaxed-query-chars: '[,]'
+# ES 配置
+
+langchain4j:
+
+  community:
+    dashscope:
+      chat-model:
+        model-name: qwen-max
+        api-key: ${DASHSCOPE_API_KEY}
+      streaming-chat-model:
+        model-name: qwen-max
+        api-key: ${DASHSCOPE_API_KEY}
+      embedding-model:
+        model-name: text-embedding-v4
+        api-key: ${DASHSCOPE_API_KEY}
+  # 关键：LangChain4j 扫描隔离配置（解决与 MyBatis Mapper 冲突）
+  service:
+    scanner:
+      # 仅扫描你的 AI 服务包（替换为实际包路径，如 com.yupi.aicodehelper.ai）
+      base-packages: com.yupi.aicodehelper.ai
+      # 强制排除 Mapper 包，避免扫描冲突
+      exclude-packages: com.yupi.aicodehelper.mapper
+bigmodel:
+  api-key: ${BIGMODEL_API_KEY}
+# 阿里云内容安全
+aliyun:
+  green:
+    access-key-id: your-access-key-id
+    access-key-secret: your-access-key-secret
+
+mybatis-plus:
+  # mapper.xml 文件存放路径（若使用注解开发可省略）
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类包路径（用于扫描实体类）
+  type-aliases-package: com.yourpackage.entity
+  configuration:
+    # 开启 SQL 日志打印（方便调试）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰命名自动映射（数据库字段 underscore_case 映射实体类 camelCase）
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      # 全局默认主键策略（自增）
+      id-type: AUTO
+      # 逻辑删除字段名（若使用逻辑删除）
+      logic-delete-field: deleted
+      # 逻辑删除值（1 表示已删除）
+      logic-delete-value: 1
+      # 未删除值（0 表示未删除）
+      logic-not-delete-value: 0
+  #xxl job config
+xxl:
+  job:
+    admin:
+      addresses: http://127.0.0.1:8080/xxl-job-admin
+      accessToken: default_token
+      executor:
+        appname: xxl-job-executor-aicodehelper
+        ip:   127.0.0.1  # 明确指定IP
+        port: 9999
+        logpath: /data/applogs/xxl-job/jobhandler
+        logretentiondays: 30
+# 日志配置（调试Security）
+logging:
+  level:
+    # Security核心日志（DEBUG级别）
+    org.springframework.security: DEBUG
+    # 跨域日志
+    org.springframework.web.cors: DEBUG
+    # JWT过滤器日志（自定义）
+    com.yupi.aicodehelper.filter: DEBUG
+
+# HTTP 代理（GitHub 等外网访问）
+proxy:
+  host: 127.0.0.1
+  port: 7897
